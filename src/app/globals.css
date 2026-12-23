@@ -1,0 +1,324 @@
+@import "tailwindcss";
+
+:root {
+  --c: #19e6ff;
+  --c-dim: #0a8fb0;
+  --c-faint: rgba(25, 230, 255, 0.28);
+  --amber: #ff9a3c;
+  --red: #ff4a3d;
+  --green: #3dffb0;
+  --font-hud: "Bahnschrift", "Rajdhani", "Eurostile", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Cascadia Mono", "Consolas", "SF Mono", ui-monospace, monospace;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  background: #000;
+  color: #d8fbff;
+  font-family: var(--font-hud);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(25, 230, 255, 0.35);
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ---------- panels ---------- */
+.hud-panel {
+  position: relative;
+  background: linear-gradient(180deg, rgba(3, 28, 40, 0.68), rgba(1, 12, 18, 0.58));
+  border: 1px solid var(--c-faint);
+  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+  pointer-events: auto;
+}
+.hud-panel::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 46px;
+  height: 2px;
+  background: var(--c);
+  box-shadow: 0 0 8px var(--c);
+}
+.hud-panel.alert {
+  border-color: rgba(255, 74, 61, 0.6);
+}
+.hud-panel.alert::before {
+  background: var(--red);
+  box-shadow: 0 0 8px var(--red);
+}
+.hud-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 12px 5px;
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--c);
+  border-bottom: 1px solid rgba(25, 230, 255, 0.14);
+}
+.hud-body {
+  padding: 8px 12px 10px;
+}
+.hud-label {
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(160, 230, 245, 0.55);
+}
+.hud-val {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #eafcff;
+}
+
+/* ---------- controls ---------- */
+.btn-hud {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 5px 11px;
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--c);
+  background: rgba(25, 230, 255, 0.05);
+  border: 1px solid rgba(25, 230, 255, 0.4);
+  cursor: pointer;
+  transition: background 0.15s, box-shadow 0.15s, color 0.15s;
+  user-select: none;
+  white-space: nowrap;
+  pointer-events: auto;
+}
+.btn-hud:hover:not(:disabled) {
+  background: rgba(25, 230, 255, 0.18);
+  box-shadow: 0 0 10px rgba(25, 230, 255, 0.35);
+}
+.btn-hud:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.btn-hud.on {
+  background: rgba(25, 230, 255, 0.22);
+  color: #fff;
+  box-shadow: 0 0 10px rgba(25, 230, 255, 0.4) inset;
+}
+.btn-hud.amber {
+  color: var(--amber);
+  border-color: rgba(255, 154, 60, 0.55);
+  background: rgba(255, 154, 60, 0.06);
+}
+.btn-hud.amber:hover:not(:disabled) {
+  background: rgba(255, 154, 60, 0.2);
+  box-shadow: 0 0 10px rgba(255, 154, 60, 0.4);
+}
+.btn-hud.red {
+  color: var(--red);
+  border-color: rgba(255, 74, 61, 0.6);
+  background: rgba(255, 74, 61, 0.07);
+}
+.btn-hud.red:hover:not(:disabled) {
+  background: rgba(255, 74, 61, 0.22);
+}
+.btn-hud.pulse {
+  animation: pulse-glow 1s ease-in-out infinite;
+}
+
+.in {
+  width: 100%;
+  background: rgba(0, 20, 28, 0.7);
+  border: 1px solid rgba(25, 230, 255, 0.3);
+  color: #eafcff;
+  padding: 6px 9px;
+  font-size: 12.5px;
+  font-family: var(--font-mono);
+  outline: none;
+}
+.in:focus {
+  border-color: var(--c);
+  box-shadow: 0 0 8px rgba(25, 230, 255, 0.35);
+}
+.in::placeholder {
+  color: rgba(160, 230, 245, 0.35);
+}
+select.in option {
+  background: #021015;
+}
+
+.led {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #35505a;
+  flex: none;
+}
+.led.ok {
+  background: var(--c);
+  box-shadow: 0 0 7px var(--c);
+}
+.led.good {
+  background: var(--green);
+  box-shadow: 0 0 7px var(--green);
+}
+.led.warn {
+  background: var(--amber);
+  box-shadow: 0 0 7px var(--amber);
+}
+.led.bad {
+  background: var(--red);
+  box-shadow: 0 0 7px var(--red);
+  animation: blink 1s steps(2) infinite;
+}
+
+/* ---------- animation ---------- */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes spin-rev {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+@keyframes pulse-glow {
+  50% {
+    box-shadow: 0 0 16px var(--amber);
+  }
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes sweep {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(100vh);
+  }
+}
+@keyframes flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  45% {
+    opacity: 0.85;
+  }
+  50% {
+    opacity: 0.4;
+  }
+  55% {
+    opacity: 0.95;
+  }
+}
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.spin-slow {
+  animation: spin 24s linear infinite;
+}
+.spin-med {
+  animation: spin 12s linear infinite;
+}
+.spin-rev {
+  animation: spin-rev 18s linear infinite;
+}
+.fade-up {
+  animation: fade-up 0.35s ease both;
+}
+.flicker {
+  animation: flicker 3s infinite;
+}
+.blink {
+  animation: blink 1.2s steps(2) infinite;
+}
+
+.scanlines::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(25, 230, 255, 0.035) 0, rgba(25, 230, 255, 0.035) 1px, transparent 1px, transparent 3px);
+}
+.sweep-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 80px;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent, rgba(25, 230, 255, 0.06), transparent);
+  animation: sweep 7s linear infinite;
+}
+.vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 45%, rgba(0, 6, 10, 0.75) 100%);
+}
+.helmet-frame {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 75% 70% at 50% 50%, transparent 55%, rgba(0, 14, 20, 0.85) 100%);
+}
+
+.glow-text {
+  text-shadow: 0 0 12px rgba(25, 230, 255, 0.7);
+}
+
+.chat-bubble-user {
+  border-left: 2px solid var(--amber);
+  background: rgba(255, 154, 60, 0.06);
+}
+.chat-bubble-ai {
+  border-left: 2px solid var(--c);
+  background: rgba(25, 230, 255, 0.05);
+}
+
+.tree-row:hover {
+  background: rgba(25, 230, 255, 0.12);
+  cursor: pointer;
+}
